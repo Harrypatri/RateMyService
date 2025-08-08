@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Customer Service Self-Assessment</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #004e92, #000428);
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 10px;
+    color: #fff;
+  }
+  .container {
+    max-width: 800px;
+    width: 100%;
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  }
+  h1 {
+    text-align: center;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .subtitle {
+    text-align: center;
+    font-size: 0.95em;
+    color: #d0d0d0;
+    margin-bottom: 25px;
+  }
+  .rating-section {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 15px;
+  }
+  label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .desc {
+    font-size: 0.85em;
+    color: #cccccc;
+    margin-bottom: 10px;
+  }
+  input[type=range] {
+    width: 100%;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    background: #ddd;
+    border-radius: 3px;
+    outline: none;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #00ffab;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  input[type=range]::-webkit-slider-thumb:hover {
+    background: #00d18c;
+  }
+  textarea {
+    width: 100%;
+    min-height: 70px;
+    font-family: inherit;
+    border-radius: 10px;
+    padding: 8px;
+    border: none;
+    outline: none;
+    resize: none;
+  }
+  button {
+    display: block;
+    margin: 25px auto;
+    padding: 12px 25px;
+    background: linear-gradient(90deg, #00ffab, #14c8ff);
+    color: #000;
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: transform 0.2s ease;
+  }
+  button:hover {
+    transform: scale(1.05);
+  }
+  .score {
+    text-align: center;
+    font-weight: 600;
+    font-size: 1.2em;
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 10px;
+  }
+  .feedback {
+    text-align: center;
+    font-size: 0.95em;
+    color: #ddd;
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>Customer Service Self-Assessment</h1>
+    <div class="subtitle">Reflect on your key professional skills</div>
+
+    <div class="rating-section">
+      <label>Friendliness & Tone</label>
+      <div class="desc">Warm, approachable, and respectful communication</div>
+      <input type="range" min="1" max="5" value="3" id="friendliness">
+    </div>
+
+    <div class="rating-section">
+      <label>Problem-Solving (Weight: 1.5x)</label>
+      <div class="desc">Effectiveness in resolving customer concerns</div>
+      <input type="range" min="1" max="5" value="3" id="problemSolving">
+    </div>
+
+    <div class="rating-section">
+      <label>Response Speed</label>
+      <div class="desc">Timely and efficient responses without losing quality</div>
+      <input type="range" min="1" max="5" value="3" id="speed">
+    </div>
+
+    <div class="rating-section">
+      <label>Empathy</label>
+      <div class="desc">Understanding and acknowledging customer feelings</div>
+      <input type="range" min="1" max="5" value="3" id="empathy">
+    </div>
+
+    <div class="rating-section">
+      <label>Product Knowledge</label>
+      <div class="desc">Accuracy and confidence in product information</div>
+      <input type="range" min="1" max="5" value="3" id="knowledge">
+    </div>
+
+    <div class="rating-section">
+      <label>Daily Reflection (Max 200 chars)</label>
+      <textarea id="notes" maxlength="200" placeholder="Key wins or improvement areas..."></textarea>
+    </div>
+
+    <button onclick="calculateScore()">Generate Assessment</button>
+
+    <div class="score" id="score"></div>
+    <div class="feedback" id="feedback"></div>
+  </div>
+
+  <script>
+    function calculateScore() {
+      let friendliness = parseInt(document.getElementById('friendliness').value);
+      let problemSolving = parseInt(document.getElementById('problemSolving').value) * 1.5;
+      let speed = parseInt(document.getElementById('speed').value);
+      let empathy = parseInt(document.getElementById('empathy').value);
+      let knowledge = parseInt(document.getElementById('knowledge').value);
+
+      let average = ((friendliness + problemSolving + speed + empathy + knowledge) / 5.5).toFixed(2);
+      let category = "";
+      let color = "";
+
+      if (average >= 4.5) {
+        category = "Outstanding 🌟";
+        color = "#00ffab";
+      } else if (average >= 3.5) {
+        category = "Competent 👍";
+        color = "#ffc107";
+      } else {
+        category = "Needs Improvement ⚠";
+        color = "#ff4d4d";
+      }
+
+      document.getElementById('score').innerText = `Score: ${average} / 5 (${category})`;
+      document.getElementById('score').style.backgroundColor = color + "33";
+      document.getElementById('score').style.color = color;
+
+      let feedbackMsg = "Reflection: " + (document.getElementById('notes').value || "No notes provided.");
+      document.getElementById('feedback').innerText = feedbackMsg;
+    }
+  </script>
+</body>
+</html>
